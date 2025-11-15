@@ -1,0 +1,98 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Lexend+Deca:wght@400&display=swap');
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: #0a0c1b;
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  align-items: center;
+  margin: 0;
+  padding: 50px 0;
+}
+.card{
+  display: flex;
+  background-color: #1c1938;
+  width: 1000px;
+  border-radius: 7px;
+}
+.card-left{
+  padding: 10px;
+  flex: 1;
+}
+  .card-right {
+  flex: 1;                  /* pravá část zabírá stejné místo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.card-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.card-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: hsl(277, 64%, 61%); /* hezká FEM fialová */
+  opacity: 0.55; /* úroveň průhlednosti overlaye */}
+p {
+  color: #66647b;
+  margin: 0 0 20px 0;
+  margin-bottom: 70px;
+  font-size: 20px;
+}
+h1 {
+  
+  margin-bottom: 20px;
+}
+h4 {
+  font-size: 30px;
+  margin-top: 30px;
+  margin: 0;
+  margin-bottom: 2px;
+}
+.amounts{
+  display: flex;
+  margin-top: 30px;
+  gap: 50px;
+}
+.columns{
+  display: flex;
+  flex-direction: column;
+}
+/* ===== MOBILE VERSION ===== */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;      /* obrázek nahoru, text dolů */
+    width: 90%;                  /* aby seděl na mobil */
+    overflow: hidden;            /* schová přesahy */
+  }
+
+  .card-left {
+    text-align: center;          /* FEM styl */
+    padding: 20px;
+  }
+
+  .card-right {
+    height: 250px;               /* fixní výška obrázku na mobilu */
+  }
+
+  .amounts {
+    flex-direction: column;      /* místo řádku sloupec */
+    gap: 20px;
+  }
+
+  .columns h4 {
+    text-align: center;
+  }
+
+  .columns p {
+    text-align: center;
+  }
+}
